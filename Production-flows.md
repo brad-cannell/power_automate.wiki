@@ -16,6 +16,14 @@ This page contains details for production flows.
 
 [Create Planner Task From Email - To-do Trigger](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/d5d6a613-0c88-4ed5-9b78-7dce4dd30b82/details). When I flag an email in outlook, this flow will create a planner task. The title of the task will be set to the subject line of the email and the notes section of the task will have a link to the email embedded.
 
+## Development notes
+
+A previous version of this flow (prior to setting up this repo/wiki) didn't add a link to the email in the notes section of the planner task. Instead, it copied the body of the email to the notes section of the planner task and added any email attachments as attachments in the planner task. The current version of the flow has the following advantages:
+* Attachments aren't transferred when a task is moved or copied, but the link to the email is.
+* Takes up less storage. You don't have to save all of those attachment files anywhere.
+
+In a previous version of this flow (prior to setting up this repo/wiki), the flow would automatically remove the flag from the email after creating the planner task. I decided that I wanted to try out having the email remain flagged after the task is created. That should make it easier for me to find the email in my inbox later if I need to -- particularly if I change the name of the task so that it doesn't match the subject line of the email anymore. All I did to make this change was to change the "configure after run" setting of the "Delete to-do (V2)" action from "is successful" to "is skipped". If you want to remove the flag from the email again in the future, just change this setting back.
+
 # Daily email with incomplete planner tasks
 
 [Send a daily email of incomplete Planner tasks with no due date](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/40ee45b0-edd5-4ee7-a12a-d44d51f6fe99/details). On a daily basis, receive an email with incomplete Planner tasks in HTML table format. Incldues tasks from the WIP and Next buckets only.
