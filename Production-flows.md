@@ -26,4 +26,11 @@ In a previous version of this flow (prior to setting up this repo/wiki), the flo
 
 # Daily email with incomplete planner tasks
 
-[Send a daily email of incomplete Planner tasks with no due date](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/40ee45b0-edd5-4ee7-a12a-d44d51f6fe99/details). On a daily basis, receive an email with incomplete Planner tasks in HTML table format. Incldues tasks from the WIP and Next buckets only.
+[Send a daily email of incomplete Planner tasks with no due date](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/40ee45b0-edd5-4ee7-a12a-d44d51f6fe99/details). On a daily basis, receive an email with incomplete Planner tasks in HTML table format. Includes tasks from the WIP and Next buckets only.
+
+## Development notes
+
+I think I'd like to deprecate this flow in favor of creating a new flow that will create reminder "tasks" in planner instead.
+* Emails are easy to overlook, ignore, or delete without even opening.
+* Can I have Power Automate create a task reminder every X number of days from the task creation time.
+* This would also allow me to use tasks with due dates for actual due dates.
