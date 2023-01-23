@@ -10,7 +10,7 @@ This page contains details for production flows.
 
 # Slow email response times
 
-[Recurring Automatic Outlook Reply - Slower email response times than I would like](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/242e6949-a800-401b-b9a8-a4e9fc058e4e/details). Each morning, this flow creates an automatic replies in Office 365 Outlook. It tells senders that my email response times are currently slower than I would like, gives them the names of others they can contact, and tells them how to contact me for urgent matters.
+[Recurring Automatic Outlook Reply - Slower email response times than I would like](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/242e6949-a800-401b-b9a8-a4e9fc058e4e/details). Each morning, this flow creates an automatic reply in Office 365 Outlook. It tells senders that my email response times are currently slower than I would like, gives them the names of others they can contact, and tells them how to contact me for urgent matters.
 
 # Flagged email to planner task
 
