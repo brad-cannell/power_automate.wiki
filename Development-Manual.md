@@ -9,3 +9,13 @@ Notes on using Power Automate
 # Creating text
 
 Trying to create text that will go in the notes section of a planner task.
+
+# HTML Tables
+
+## Scenario 1
+
+I have a [flow that creates a planner task when I flag it](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/d5d6a613-0c88-4ed5-9b78-7dce4dd30b82/details). I want to create an HTML table that contains information about that email (e.g., date sent, sender and subject) that I can insert into the notes section of the planner task card. 
+
+## Sandbox flows
+
+1. [Create an HTML table from an email](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/new?trigger=providers%2FMicrosoft.ProcessSimple%2FoperationGroups%2FFlow%2Foperations%2FFlowButton)
