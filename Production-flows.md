@@ -22,7 +22,10 @@ A previous version of this flow (prior to setting up this repo/wiki) didn't add 
 * Attachments aren't transferred when a task is moved or copied, but the link to the email is.
 * Takes up less storage. You don't have to save all of those attachment files anywhere.
 
-In a previous version of this flow (prior to setting up this repo/wiki), the flow would automatically remove the flag from the email after creating the planner task. I decided that I wanted to try out having the email remain flagged after the task is created. That should make it easier for me to find the email in my inbox later if I need to -- particularly if I change the name of the task so that it doesn't match the subject line of the email anymore. All I did to make this change was to change the "configure after run" setting of the "Delete to-do (V2)" action from "is successful" to "is skipped". If you want to remove the flag from the email again in the future, just change this setting back.
+In a previous version of this flow (prior to setting up this repo/wiki), the flow would automatically remove the flag from the email after creating the planner task. I decided that I wanted to try out having the email remain flagged after the task is created. That should make it easier for me to find the email in my inbox later if I need to -- particularly if I change the name of the task so that it doesn't match the subject line of the email anymore. All I did to make this change was to delete the `Delete to-do (V2)` action. See below.
+
+<img width="629" alt="Screenshot 2023-01-23 at 5 22 29 PM" src="https://user-images.githubusercontent.com/12264987/214174812-017e1f21-f9fa-4e93-a575-0cd3d3daf2ec.png">
+
 
 # Daily email with incomplete planner tasks
 
