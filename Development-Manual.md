@@ -10,6 +10,14 @@ Notes on using Power Automate
 
 Trying to create text that will go in the notes section of a planner task.
 
+# Dates
+
+Make better later.
+
+## Sandbox flows
+
+1. [Get date from datetime](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/b3fa3d9c-44bb-4449-904c-a0030ca54cca/details). Add description.
+
 # HTML Tables
 
 ## Scenario 1
