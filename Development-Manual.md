@@ -20,6 +20,8 @@ Make better later.
 
   - `formatDateTime(variables('dateTimeToday'),'yyy-MM-dd')`
 
+Today's date in ticks: `ticks(convertTimeZone(utcNow(), 'UTC', 'Central Standard Time'))`
+
 # HTML Tables
 
 ## Scenario 1
