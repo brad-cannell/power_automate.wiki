@@ -5,16 +5,51 @@ This page contains details for production flows.
 ## TOC
 
 * [Active flows](#active-flows)
-  * [Slow email response times](#slow-email-response-times)
-  * [Flagged email to planner task](#flagged-email-to-planner-task)
+  * [Create reminder cards in Planner for Next tasks](create-reminder-cards-in-planner-for-next-tasks). Coming soon.
+  * [Create reminder cards in planner for tasks with due dates](create-reminder-cards-in-planner-for-tasks-with-due-dates)
+  * [Create reminder cards in Planner for WIP tasks](create-reminder-cards-in-planner-for-wip-tasks). Coming soon.
   * [Daily email with incomplete planner tasks](#daily-email-with-incomplete-planner-tasks)
+  * [Flagged email to planner task](#flagged-email-to-planner-task)
+  * [Slow email response times](#slow-email-response-times)
 * [Inactive flows](#inactive-flows)
 
 # Active flows
 
-## Slow email response times
+Active flows are production flows that are currently running (i.e., not turned off).
 
-[Recurring Automatic Outlook Reply - Slower email response times than I would like](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/242e6949-a800-401b-b9a8-a4e9fc058e4e/details). Each morning, this flow creates an automatic reply in Office 365 Outlook. It tells senders that my email response times are currently slower than I would like, gives them the names of others they can contact, and tells them how to contact me for urgent matters.
+## Create reminder cards in Planner for Next tasks
+
+Coming soon.
+
+## Create reminder cards in Planner for WIP tasks
+
+Coming soon.
+
+## Create reminder cards in Planner for tasks with due dates
+
+[Create reminder cards in planner for tasks with due dates](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/d44143e4-7400-43ed-a29f-a67650f3d4b1/details). Each morning at 1:00 AM, this flow calculates the number of days until due and the number of days since creation for each Planner task in `SPH Cannell Private/Cannell Tasks/🗓 Tasks With Due Dates`. It creates a reminder task in `SPH Cannell Private/Cannell Tasks/📥 Inbox` if the task is due tomorrow, due in 3 days, or the difference between the day it was created and today is a multiple of 7.
+
+### Relationships
+
+This task is closely related to:
+
+1. [Create reminder cards in Planner for WIP tasks](). Coming soon.
+2. [Create reminder cards in Planner for Next tasks](). Coming soon.
+
+This task wholly or partially replaces:
+
+1. [Daily email with incomplete planner tasks](#daily-email-with-incomplete-planner-tasks)
+
+## Daily email with incomplete planner tasks
+
+[Send a daily email of incomplete Planner tasks with no due date](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/40ee45b0-edd5-4ee7-a12a-d44d51f6fe99/details). On a daily basis, receive an email with incomplete Planner tasks in HTML table format. Includes tasks from the WIP and Next buckets only.
+
+### Development notes
+
+I think I'd like to deprecate this flow in favor of creating a new flow that will create reminder "tasks" in Planner instead.
+* Emails are easy to overlook, ignore, or delete without even opening.
+* Can I have Power Automate create a task reminder every X number of days from the task creation time?
+* This would also allow me to use tasks with due dates for actual due dates.
 
 ## Flagged email to planner task
 
@@ -30,17 +65,9 @@ In a previous version of this flow (prior to setting up this repo/wiki), the flo
 
 <img width="629" alt="Screenshot 2023-01-23 at 5 22 29 PM" src="https://user-images.githubusercontent.com/12264987/214174812-017e1f21-f9fa-4e93-a575-0cd3d3daf2ec.png">
 
+## Slow email response times
 
-## Daily email with incomplete planner tasks
-
-[Send a daily email of incomplete Planner tasks with no due date](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/40ee45b0-edd5-4ee7-a12a-d44d51f6fe99/details). On a daily basis, receive an email with incomplete Planner tasks in HTML table format. Includes tasks from the WIP and Next buckets only.
-
-### Development notes
-
-I think I'd like to deprecate this flow in favor of creating a new flow that will create reminder "tasks" in planner instead.
-* Emails are easy to overlook, ignore, or delete without even opening.
-* Can I have Power Automate create a task reminder every X number of days from the task creation time.
-* This would also allow me to use tasks with due dates for actual due dates.
+[Recurring Automatic Outlook Reply - Slower email response times than I would like](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/242e6949-a800-401b-b9a8-a4e9fc058e4e/details). Each morning, this flow creates an automatic reply in Office 365 Outlook. It tells senders that my email response times are currently slower than I would like, gives them the names of others they can contact, and tells them how to contact me for urgent matters.
 
 # Inactive flows
 
