@@ -2,7 +2,7 @@ Make better later.
 
 ## Sandbox flows
 
-* [SB - Dates and times](). This is a sandbox flow for experimenting with date and time functions.
+* [SB - Dates and times](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/ace0ca4d-b6b0-49e0-a507-6417d3b33dff/details). This is a sandbox flow for experimenting with date and time functions.
 
   * To get **today**'s date as a datetime string: `utcNow()`.
     * This returns the current date and time in Universal Coordinated Time.
