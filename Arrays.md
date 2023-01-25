@@ -9,4 +9,6 @@ Sorting arrays used to be really difficult and complicated. So far, the method d
 # Array properties
 
 * [Documentation for planner task properties](https://learn.microsoft.com/en-us/connectors/planner/)
+  * `setProperty(item(),'dueDateTime',variables('daysDueDiff'))`
 * [Blog about adding properties](https://technologyblog.rsmus.com/microsoft/power-automate-flows-array-properties)
+  * `addProperty(item(),'Company','Test')`
