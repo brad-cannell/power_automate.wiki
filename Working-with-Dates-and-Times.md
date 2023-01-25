@@ -7,3 +7,5 @@ Make better later.
   - `formatDateTime(variables('dateTimeToday'),'yyy-MM-dd')`
 
 Today's date in ticks: `ticks(convertTimeZone(utcNow(), 'UTC', 'Central Standard Time'))`
+
+To convert a stored date variable to ticks: `ticks(item()?['createdDateTime'])`
