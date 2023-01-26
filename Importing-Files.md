@@ -1,0 +1,1 @@
+I really want to learn how to import flat files (csv, Excel, etc.). I think I can use that to automate a lot of tasks. Especially for advising. 
