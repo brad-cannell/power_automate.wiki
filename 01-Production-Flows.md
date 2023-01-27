@@ -19,7 +19,7 @@ Active flows are production flows that are currently running (i.e., not turned o
 
 ## Create reminder cards in Planner for Next tasks
 
-Coming soon.
+[Create reminder cards in Planner for Next tasks](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/379b1358-83ba-434a-938a-fded3bc525f0/details). Each morning at 1:00 AM, this flow calculates the number of days since creation for each Planner task in `SPH Cannell Private/Cannell Tasks/🔜NEXT - NO DUE DATE`. It creates a reminder task in `SPH Cannell Private/Cannell Tasks/📥 Inbox` if the difference between the day it was created and today is a multiple of 7.
 
 ## Create reminder cards in Planner for WIP tasks
 
