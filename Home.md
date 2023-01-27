@@ -6,6 +6,15 @@ This wiki is where we will track notes about power automate flows. Not so much _
 * The [Production flows](https://github.com/brad-cannell/power_automate/wiki/Production-flows) page of the wiki will list all of the production flows along with a brief description of their purpose. This will serve as a brief overview of the flows that are up and running.
 * The [Development Projects project board](https://github.com/orgs/brad-cannell/projects/25/views/1) will list all of the production flows as well. The cards with the flow names on them will show us how the flows fit into the larger landscape of all development projects. Additionally, they will be categorized by working status. 
 
+# TOC
+
+* [Instructions](#instructions)
+  * [Ideas for new flows](#ideas-for-new-flows)
+  * [Creating flows](#creating-flows)
+  * [Updating flows](#updating-flows)
+  * [Deprecating flows](#deprecating-flows)
+* [Why are we going to all of this trouble?](#why-are-we-going-to-all-of-this-trouble)
+
 # Instructions
 
 This section contains instructions for creating, updating, maintaining, and deprecating flows.
