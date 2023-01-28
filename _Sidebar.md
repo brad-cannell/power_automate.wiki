@@ -5,7 +5,7 @@
 * [Development Project Board](https://github.com/orgs/brad-cannell/projects/25) (cmd + click)
 * [Style Guide](Style-Guide)
 
-## MY PA Documenation
+## My PA Documenation
 
 * [Arrays](Arrays)
 * [Create HTML Table Step](Create-HTML-Table-Step)
