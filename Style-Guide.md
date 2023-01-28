@@ -52,6 +52,8 @@ Use the following conventions to emphasize keywords, code snippets, and other id
 
 * **Folder names**: Folder names should be surrounded with backticks.
 
+* **GitHub pages, planner boards, and issues**: Surround all of these GitHub elements in backticks. They aren't things you would define in an index, but they need more emphasis that italics.
+
 * **Key words**: Bold or italicize key words or phrases. 
 
   * You should **bold** the key word or phrases if you think of it as one that you would want to define in the index if this wiki (if it had an index). For example, a **step or action**. You should bold the key word the first time you use it on a page. Bolding it after the first time is optional.
