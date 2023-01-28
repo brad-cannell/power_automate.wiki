@@ -1,4 +1,4 @@
-We have used this action to filter my list of planner tasks.
+We have used this step to filter my list of planner tasks.
 
 We've needed to use `Advanced Mode` for some filtering operations. Here are some examples:
 
