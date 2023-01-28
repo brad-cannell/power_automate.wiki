@@ -1,6 +1,7 @@
 This page contains information about my production Planner flows that primarily modify the behavior or Microsoft Planner or have a primary goal of making it easier to effectively/efficiently manage Planner tasks.
 
-## TOC
+
+# TOC
 
 * [Active flows](#active-flows)
   * [Create reminder cards in Planner for Next tasks](#create-reminder-cards-in-planner-for-next-tasks).
@@ -9,6 +10,7 @@ This page contains information about my production Planner flows that primarily 
   * [Flagged email to planner task](#flagged-email-to-planner-task)
 * [Inactive flows](#inactive-flows)
   * [Daily email with incomplete planner tasks](#daily-email-with-incomplete-planner-tasks)
+
 
 # Active Flows
 
