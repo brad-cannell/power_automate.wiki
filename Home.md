@@ -1,10 +1,18 @@
-# Overview
-
 This wiki is where we will track notes about power automate flows. Not so much _what_ changes we make -- those will be issues -- but, _why_ we make the changes we make. Importantly, this wiki will also serve as an instruction manual.
 
 * The [README](https://github.com/brad-cannell/power_automate) will no longer contain much information -- just links to the wiki.
-* The [Production flows](https://github.com/brad-cannell/power_automate/wiki/Production-flows) page of the wiki will list all of the production flows along with a brief description of their purpose. This will serve as a brief overview of the flows that are up and running.
-* The [Development Projects project board](https://github.com/orgs/brad-cannell/projects/25/views/1) will list all of the production flows as well. The cards with the flow names on them will show us how the flows fit into the larger landscape of all development projects. Additionally, they will be categorized by working status. 
+
+* The [Power Automate Flows project board](https://github.com/orgs/brad-cannell/projects/26/views/1). This is where we will track _specific changes_ we want to make to a flow. For example, "Figure out why all planner tasks say 'due in 7 days'.".
+
+* The [Development Projects project board](https://github.com/orgs/brad-cannell/projects/25/views/1). All of the production flows will be listed on this board. The cards with the flow names on them will show us how the flows fit into the larger landscape of all development projects. Additionally, they will be categorized by working status. 
+
+  * The cards (issues) on this board is where we should make notes about the flows purpose (i.e., the description on the Power Automate page for that flow), development notes, and relationships to other flows. 
+  
+    * Development notes are not _tasks_. They are the _why_, not the _what_.
+    
+    * Previously, this wiki contained pages that grouped together similar flow types (e.g., "My Planner Flows""). This caused us to have to maintain information about flows in as many as three different places -- the flow's page on the Microsoft Power Automate Website, the wiki, and the Development Projects project board. That's way more complicated than it needs to be. 
+
+  * To view only the Power Automate flows, click in `Filter by keyword or by field` bar and type `label:"Power Automate"`. 
 
 # TOC
 

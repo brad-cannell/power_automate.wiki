@@ -5,11 +5,6 @@
 * [Development Project Board](https://github.com/orgs/brad-cannell/projects/25) (cmd + click)
 * [Style Guide](Style-Guide)
 
-## My Flows
-
-* [My Email Flows](My-Email-Flows)
-* [My Planner Flows](My-Planner-Flows)
-
 ## MY PA Documenation
 
 * [Arrays](Arrays)
