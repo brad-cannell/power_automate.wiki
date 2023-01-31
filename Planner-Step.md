@@ -1,6 +1,15 @@
 # Bucket ids
 
-Sometimes we need the planner ID for the bucket we want to modify. [Here is a link to a simple flow we can use to get bucket IDs](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/eb3bc616-6e24-4646-a2fe-348759548541/details).
+Sometimes we need the planner ID for the bucket we want to modify. [Here is a link to a simple flow we can use to get bucket IDs](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/eb3bc616-6e24-4646-a2fe-348759548541/details). Here are the existing bucket id's as of 2023-01-31:
+
+* 🤔Maybe/Eventually/Ideas = `V22nFFwtqUSiOJZQWXGYrmQADqc3`
+* 🔜NEXT - No Due Date = `_KbUQquhCEqEEQ7bPlEOD2QAGz1F`
+* 👨‍💻WIP - No Due Date = `RMg-ppHpJU-KwvzwdcCvImQAP17S`
+* 🗓 Tasks With Due Dates = `O2Rm_wi9bkeJvrXh3mtlZ2QAGa3z`
+* ♻️Recurring = `IY5nsKORK0CHtJ0QSBwf0GQAATv3`
+* 🙋‍♂️ Reminders = `xaoNriRG_UCzT5MHpu3hzGQAAPMn`
+* 📩 Email Tasks = `JUqvtrYfH0q55fYEatONp2QAIZLN`
+* 📥 Inbox = `bc6ik5s-jE6JPGSt1R5tD2QAOCr7`
 
 # Attachments
 
