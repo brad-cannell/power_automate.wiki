@@ -10,6 +10,7 @@
 * [Arrays](Arrays)
 * [Create HTML Table Step](Create-HTML-Table-Step)
 * [Filter Array Step](Filter-Array-Step)
+* [Forms](Forms)
 * [Importing Files](Importing-Files)
 * [Planner Step](Planner-Step)
 * [Reusable Flows](Reusable-Flows)

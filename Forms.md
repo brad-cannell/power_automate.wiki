@@ -1,0 +1,1 @@
+Don't have much to add yet, but I think I will soon. I'm working on [creating weekly check-ins with forms](https://github.com/orgs/brad-cannell/projects/25/views/1?pane=issue&itemId=19568515) now. 
