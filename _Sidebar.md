@@ -14,6 +14,7 @@
 * [Forms](Forms)
 * [Importing Files](Importing-Files)
 * [Planner Step](Planner-Step)
+* [Qualtrics](Qualtrics)
 * [Reusable Flows](Reusable-Flows)
 * [Trigger-Recurrence](Trigger-Recurrence)
 * [Working with Dates and Times](Working-with-Dates-and-Times)
