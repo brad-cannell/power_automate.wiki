@@ -18,6 +18,10 @@ It can be useful, often for testing, to manually create an array. You can do so 
 
 Here is a [link to a flow](https://make.powerautomate.com/environments/Default-7b326d24-41ad-4f57-bc60-89e4a6ac721b/flows/adc8018c-d0d3-49d1-85ae-82b83cbc5526/details) you can use to experiment.
 
+# Select an array element
+
+Use `variables('myArray')[0]` to select the first element of the array named `myArray`.
+
 # Sorting an array
 
 Sorting arrays used to be really difficult and complicated. So far, the method described on [this blog](https://tomriha.com/sort-an-array-with-a-single-power-automate-expression/) seems easy and effective.
