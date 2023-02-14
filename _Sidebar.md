@@ -9,6 +9,7 @@
 
 * [Arrays](Arrays)
 * [Create HTML Table Step](Create-HTML-Table-Step)
+* [Emails](Emails)
 * [Filter Array Step](Filter-Array-Step)
 * [Forms](Forms)
 * [Importing Files](Importing-Files)
