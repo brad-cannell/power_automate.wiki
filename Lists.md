@@ -40,3 +40,10 @@ So, we want to filter for rows where the `"Value"` of `"Check_x002d_in"` is `"Ye
 [Here is a blog post](https://powerusers.microsoft.com/t5/Power-Automate-Community-Blog/Odata-Filters-amp-nested-objects-with-Microsoft-Flow/ba-p/102259) that helped me figure out the correct syntax to use for filtering.
 
 [Here is a YouTube video](https://www.youtube.com/watch?app=desktop&v=I8FdUmECAn8) that helped as well.
+
+# Synchronizing SharePoint Lists
+
+We are keeping multiple personnel directories in sync. We want one master directory and then multiple subordinate directories for each project/team.
+
+[Helpful blog post](https://tomriha.com/how-to-compare-items-in-two-sharepoint-lists-in-power-automate/)
+
