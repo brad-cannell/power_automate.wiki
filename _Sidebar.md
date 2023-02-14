@@ -13,6 +13,7 @@
 * [Filter Array Step](Filter-Array-Step)
 * [Forms](Forms)
 * [Importing Files](Importing-Files)
+* [Lists](Lists)
 * [Planner Step](Planner-Step)
 * [Qualtrics](Qualtrics)
 * [Reusable Flows](Reusable-Flows)
