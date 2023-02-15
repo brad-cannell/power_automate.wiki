@@ -15,6 +15,7 @@
 * [Importing Files](Importing-Files)
 * [Lists](Lists)
 * [Planner Step](Planner-Step)
+* [Power BI](Power-BI)
 * [Qualtrics](Qualtrics)
 * [Reusable Flows](Reusable-Flows)
 * [Trigger-Recurrence](Trigger-Recurrence)
