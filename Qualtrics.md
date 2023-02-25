@@ -147,14 +147,20 @@ Steps:
 
 * Click `Use sample payload to generate schema`. Enter a key-value pair for each key-value pair we entered in the `Body` section of the `WebService` window. The value can be made up. Its purpose is just to tell Power Automate what kind of data to expect (i.e., string, number, etc.) All of the pairs should be wrapped in curly braces. For example, `{"name": "Brad", "age": 41}`.
 
-For our test data:
+For our test data (Just type this out manually based on questions and responses in survey):
 ```
 {
   "How are you doing": 5,
   "What are you working on this week": "string",
-  "What are your goals this week 1": "string",
-  "What are your goals this week 2": "string",
-  "What are your goals this week 3": "string"
+  "Goal 1": "string",
+  "Goal 2": "string",
+  "Goal 3": "string",
+  "Challenge 1": "string",
+  "Challenge 2": "string",
+  "Challenge 3": "string",
+  "Percentage": "string",
+  "Have Support": "string",
+  "What Support": "string"
 }
 ```
 
