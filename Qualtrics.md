@@ -229,3 +229,9 @@ One potential downside to using Qualtrics is the difficulty in getting survey re
 
 Here, we explore having Power Automate send Qualtrics an email address and tell it to send a given survey out using an API call. 
 
+[Generating your own individual links](https://www.qualtrics.com/support/integrations/api-integration/common-api-use-cases/?parent=p00952) looks promising.
+
+* Create a survey in Qualtrics.
+* Use API to generate custom links.
+* Add custom link to email in Power Automate
+* Use a separate flow to add Qualtrics responses to an Excel sheet and an email. 
