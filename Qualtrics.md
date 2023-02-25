@@ -150,6 +150,7 @@ Steps:
 For our test data (Just type this out manually based on questions and responses in survey):
 ```
 {
+  "Date": "string",
   "How are you doing": 5,
   "What are you working on this week": "string",
   "Goal 1": "string",
