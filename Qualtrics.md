@@ -99,6 +99,7 @@ Steps:
 
 * Jump down to the `Body` section of the `WebService` window. We will create a JSON object in this section composed of key-value pairs. 
   * The key will be the name we want to assign to the question value in the JSON object. For example, `Q1` or `How are you doing?`.
+    * It isn't clear why, but it seems like there are fewer problems when we explicitly type in the key values than we pipe in question text as the key value.
   * The value will be the Qualtrics programming syntax that tells Qualtrics to insert the response given to the survey question of our choosing. For example, `${q://QID2/ChoiceGroup/SelectedChoices}`. However, we don't really need to learn to use the Qualtrics syntax if we don't want to. Instead, we can use the `{a}` button to select the value we want.
   * Select the data type. If we are unsure, we can always select `String`. 
 
