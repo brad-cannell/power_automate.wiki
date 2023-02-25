@@ -201,6 +201,17 @@ For this test, we are adding our responses to and Excel table (created above) _a
 * In Qualtrics
   * Navigate to the survey's Preview mode and fill out the survey.
 
+## Gotchas
+
+Here are some things to look out for.
+
+* Make sure the URL in the `When a HTTP request is received` step and the Qualtrics workflow match.
+
+* Double check the columns names and values in
+  * The Qualtrics workflow.
+  * The Excel table or SharePoint list.
+  * The Power Automate steps that add a row to the Excel table or SharePoint list.
+
 
 
 Link to `Test Weekly Check-in` for API:
