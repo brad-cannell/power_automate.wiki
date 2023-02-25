@@ -207,6 +207,8 @@ Here are some things to look out for.
 
 * Make sure the URL in the `When a HTTP request is received` step and the Qualtrics workflow match.
 
+* Make sure the JSON schema in the `When a HTTP request is received` step matches what is being sent over by the Qualtrics workflow.
+
 * Double check the columns names and values in
   * The Qualtrics workflow.
   * The Excel table or SharePoint list.
