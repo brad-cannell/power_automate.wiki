@@ -11,6 +11,7 @@ One potential downside to using Qualtrics is the difficulty around getting the u
 * [Create a Qualtrics API token](#create-a-qualtrics-api-token)
 * [API Basics](#api-basics)
 * [Getting Qualtrics data into Power Automate](#getting-qualtrics-data-into-power-automate)
+* [Send a survey from Power Automate](#send-a-survey-from-power-automate)
 
 # Useful Links
 
@@ -205,6 +206,8 @@ For this test, we are adding our responses to and Excel table (created above) _a
 
 Here are some things to look out for.
 
+* Check the Qualtrics workflows run history to see if the workflow ran successfully or not.
+
 * Make sure the URL in the `When a HTTP request is received` step and the Qualtrics workflow match.
 
 * Make sure the JSON schema in the `When a HTTP request is received` step matches what is being sent over by the Qualtrics workflow.
@@ -214,8 +217,9 @@ Here are some things to look out for.
   * The Excel table or SharePoint list.
   * The Power Automate steps that add a row to the Excel table or SharePoint list.
 
-
-
 Link to `Test Weekly Check-in` for API:
 `https://uthtmc.az1.qualtrics.com/API/v3/surveys/SV_0TVWcRTrN3EmOlE/export-responses`
 
+# Send a survey from Power Automate
+
+Send a Qualtics survey from Power Automate. Working on this next.
