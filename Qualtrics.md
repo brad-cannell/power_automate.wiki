@@ -7,20 +7,157 @@ One potential downside to using Qualtrics is the difficulty around getting the u
 
 So, maybe I will go back to using Forms tomorrow.
 
-### Links
+# Useful Links
 
 * [Qualtrics API documentation](https://api.qualtrics.com/6b00592b9c013-start-response-export)
 * [Blog post](https://wxwr.medium.com/syncing-qualtrics-survey-results-to-excel-and-powerbi-using-power-automate-f0cafebeb466)
 
-Is there a way to get Qualtrics data into Power Automate?
+# Create a Qualtrics API token
+
+We will need our API token to get and send requests to the Qualtrics API. [More on this topic here](https://www.qualtrics.com/support/integrations/api-integration/overview/#GeneratingAnAPIToken)
 
 * Log into Qualtrics.
 
 * Click on my profile icon in the upper-right corner.
 
+* Click `Account Settings`.
+
 * Click the `Qualtrics IDs` tab.
 
-* Keep API token.
+* There is an `API` box. We may already have a token there, or we can click `Generate Token`.
 
-Link to Student Affairs Team Weekly Check-In for API (I think)
-https://uthtmc.az1.qualtrics.com/API/v3/surveys/SV_3x8pkEOyiJJhmIe/export-responses
+# API Basics
+
+The current Qualtrics API system uses a root URL to perform requests. The root URL is the foundation for any API request. Notice that the protocol is https and thus is encrypted to ensure the protection of your credentials. 
+
+The root URL for the UTHealth account is: `https://uthtmc.az1.qualtrics.com/API/`
+
+## Passing parameters
+
+Parameters are the building blocks for your requests. Each API request requires several global parameters to be passed to Qualtrics, as well as more request-specific parameters and a few optional ones. [More on this topic here](https://www.qualtrics.com/support/integrations/api-integration/overview/#GettingStarted)
+
+## Getting survey IDs
+
+* Log into Qualtrics.
+
+* Click on my profile icon in the upper-right corner.
+
+* Click `Account Settings`.
+
+* Click the `Qualtrics IDs` tab.
+
+* There is a `Surveys` box. Each of the survey IDs are listed there.
+
+For example, the survey ID for the `Test Weekly Check-in` survey is `SV_0TVWcRTrN3EmOlE`
+
+The root URL combined with the survey ID is: `https://uthtmc.az1.qualtrics.com/API/v3/surveys/SV_0TVWcRTrN3EmOlE`
+
+# Getting Qualtrics data into Power Automate
+
+[This blog post was really helpful](https://wxwr.medium.com/syncing-qualtrics-survey-results-to-excel-and-powerbi-using-power-automate-f0cafebeb466)
+
+Currently, there is no Qualtrics data source available in PowerBI or Power Automate. In the meantime, we can use Power Automate and Excel (or SharePoint Lists) to get our Qualtrics survey data.
+
+## Qualtrics workflow
+
+* Navigate to the survey we want to export responses from. For example, [Test Weekly Check-in](https://uthtmc.az1.qualtrics.com/survey-builder/SV_0TVWcRTrN3EmOlE/edit)
+
+* Click the `Workflows` tab.
+
+* Click `+ Create a workflow`.
+
+* Choose `Started when an event is received`.
+
+* Choose `Survey response`.
+
+* Choose `Newly created responses` and `Finish`.
+
+* Click the `+` button in the `Workflow editor` tab that opens next.
+
+* Choose `Add a task`.
+
+* Choose `WebService`.
+
+* Choose `Non-authenticated web service`.
+
+* Change the `Request` dropdown from `GET` to `POST`. We will add the `URL` later. We need to grab it from the `When an HTTP request is received` step we will create later in our Power Automate flow.
+
+* Jump down to the `Body` section of the `WebService` window. We will create a JSON object in this section composed of key-value pairs. 
+  * The key will be the name we want to assign to the question value in the JSON object. For example, `Q1` or `How are you doing?`.
+  * The value will be the Qualtrics programming syntax that tells Qualtrics to insert the response given to the survey question of our choosing. For example, `${q://QID2/ChoiceGroup/SelectedChoices}`. However, we don't really need to learn to use the Qualtrics syntax if we don't want to. Instead, we can use the `{a}` button to select the value we want.
+  * Select the data type. If we are unsure, we can always select `String`. 
+
+## Create a table to hold the responses
+
+[This blog post uses an Excel workbook](https://wxwr.medium.com/syncing-qualtrics-survey-results-to-excel-and-powerbi-using-power-automate-f0cafebeb466). Here, we will also create a SharePoint List so that we can evaluate the pros and cons of both options.
+
+### Excel Table
+
+* Navigate to OneDrive or a SharePoint document library. Here, we are using the [SPH Cannell Private document library](https://uthtmc.sharepoint.com/sites/SPHCannellPrivate/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FSPHCannellPrivate%2FShared%20Documents%2FGeneral&viewid=2ea95548%2Dd054%2D4be2%2Db220%2D734e7d0d88dc).
+
+* Create a new Excel file. 
+
+* Name the file. For this example, we will name it [Test Weekly Check-in.xlsx](https://uthtmc.sharepoint.com/:x:/r/sites/SPHCannellPrivate/_layouts/15/Doc.aspx?sourcedoc=%7Ba826964c-88e2-48eb-8840-0cb2803eef49%7D&action=editnew).
+
+* Add a column to contain each survey question-response. Note that some questions -- for example, form questions -- can produce more than one response.
+
+* Create a table in the Excel file.
+  * Highlight the columns we just created and click `Home` > `Format As Table`. 
+  * Select a theme (can be changed later). 
+  * Check `My table has headers` on.
+  * Click `OK`.
+
+* Name the table (optional, but useful)
+  * Click in the `Name box` immediately to the left of the formula bar. 
+  * Click the table name in the dropdown list. By default, it will likely be called `Table1`.
+  * Click the `Table Design` tab.
+  * Change the table name in the `Properties` section. Here, we will name it `TestWeeklyCheckIn`.
+
+### SharePoint list
+
+* Navigate to [Lists](https://uthtmc-my.sharepoint.com/personal/michael_b_cannell_uth_tmc_edu/_layouts/15/Lists.aspx).
+
+* Click `+ New list`.
+
+* Choose `+ Blank list` -- or one of the other options if that makes more sense. 
+
+* Name the list, etc. For this example, we will name the list `Test Weekly Check-in`. Select a location to save the list to. For this example, we will use `SPH Cannell Private`. Click `Create`. [Link to test list](https://uthtmc.sharepoint.com/sites/SPHCannellPrivate/Lists/Test%20Weekly%20Checkin/AllItems.aspx?env=WebViewList&origin=createList&viewid=3b039ed8%2Dffad%2D4816%2D8200%2D695da0c5e19b)
+
+* Add a column to contain each survey question-response. Note that some questions -- for example, form questions -- can produce more than one response. 
+
+## Create a new flow
+
+* Start the flow with a `When an HTTP request is received` step.
+
+* Click `Use sample payload to generate schema`. Enter a key-value pair for each key-value pair we entered in the `Body` section of the `WebService` window. The value can be made up. Its purpose is just to tell Power Automate what kind of data to expect (i.e., string, number, etc.) All of the pairs should be wrapped in curly braces. For example, `{"name": "Brad", "age": 41}`.
+
+For our test data:
+```
+{
+  "How are you doing": 5,
+  "What are you working on this week": "string",
+  "What are your goals this week 1": "string",
+  "What are your goals this week 2": "string",
+  "What are your goals this week 3": "string"
+}
+```
+
+* Click `Done`.
+
+* Add a `Compose` step and add the `Body` of the `When a HTTP request is received` step to the `Inputs` field.
+
+* Click `Save`.
+
+* Open the `When a HTTP request is received` step and there should now be a URL in the `HTTP POST URL` box. Copy that URL.
+
+## Finish the Qualtrics workflow
+
+* Return to the Qualtrics workflow.
+
+* Paste the URL we copied from the `When a HTTP request is received` step in our Power Automate flow into the `URL` field of the `Request` section of the `WebService` window. 
+
+* Click `Save`.
+
+Link to `Test Weekly Check-in` for API:
+`https://uthtmc.az1.qualtrics.com/API/v3/surveys/SV_0TVWcRTrN3EmOlE/export-responses`
+
