@@ -5,7 +5,9 @@ One potential downside to using Qualtrics is the difficulty around getting the u
 * If I use a Qualtrics survey link, it's anonymous. 
 * If I use email addresses, then I have to send the emails directly from Qualtrics, which I don't think I want to do. 
 
-So, maybe I will go back to using Forms tomorrow.
+# TOC
+
+* [[Create a Qualtrics API token]]
 
 # Useful Links
 
