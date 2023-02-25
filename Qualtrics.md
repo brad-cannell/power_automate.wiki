@@ -7,7 +7,10 @@ One potential downside to using Qualtrics is the difficulty around getting the u
 
 # TOC
 
+* [Useful Links](#useful-links)
 * [Create a Qualtrics API token](#create-a-qualtrics-api-token)
+* [API Basics](#api-basics)
+* [Getting Qualtrics data into Power Automate](#getting-qualtrics-data-into-power-automate)
 
 # Useful Links
 
