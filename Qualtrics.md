@@ -144,7 +144,7 @@ For our test data:
 
 * Click `Done`.
 
-* Add a `Compose` step and add the `Body` of the `When a HTTP request is received` step to the `Inputs` field.
+* Add a `Compose` step and add the `Body` of the `When a HTTP request is received` step to the `Inputs` field. Name the step appropriately. For example, `Compose - Date check: Returned JSON body`.
 
 * Click `Save`.
 
@@ -157,6 +157,37 @@ For our test data:
 * Paste the URL we copied from the `When a HTTP request is received` step in our Power Automate flow into the `URL` field of the `Request` section of the `WebService` window. 
 
 * Click `Save`.
+
+## Connect the flow to data storage
+
+For this test, we are adding our responses to and Excel table (created above) _and_ and SharePoint List (created above). We need to add a step to our Power Automate flow that will pass the survey values to each of our data repositories.
+
+* Add to Excel
+  * Create a new `Add a row into a table` (Excel Online) step. Name the step appropriately. For example, `Add a row into a table - Latest survey response`.
+  * Select a `Location`. In this example, `Group - SPH Cannell Private`.
+  * Select the `Document Library`. In this example, `Documents`.
+  * Select a `File`. In this example, `/General/Test Weekly Check-in.xlsx`.
+  * Select a `Table`. In this example, `TestWeeklyCheckIn`.
+  * Pass a value from the `Dynamic content` list to each column of the table. For example, `How are you doing` (from HTTP request step) to `How are you doing`.
+  * Click `Save`.
+
+* Add to the SharePoint List
+  * Create a new `Create item` step. Name the step appropriately. For example, `Add a row into a table - Latest survey response`.
+  * Select a `Site Address`. In this example, `SPH Cannell Private`.
+  * Select the `List Name`. In this example, `Test Weekly Check-in`.
+  * Pass a value to the `Title` column. In this example, we are passing the text string `Test`. In production, we might want to use the survey respondent's name or email address. 
+  * Pass a value from the `Dynamic content` list to each column of the list. For example, `How are you doing` (from HTTP request step) to `How are you doing`.
+  * Click `Save`.
+
+## Test the flow
+
+* In Power Automate
+  * Click `Test` > `Manually` > `Test`.
+
+* In Qualtrics
+  * Navigate to the survey's Preview mode and fill out the survey.
+
+
 
 Link to `Test Weekly Check-in` for API:
 `https://uthtmc.az1.qualtrics.com/API/v3/surveys/SV_0TVWcRTrN3EmOlE/export-responses`
