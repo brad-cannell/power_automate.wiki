@@ -63,7 +63,16 @@ The root URL combined with the survey ID is: `https://uthtmc.az1.qualtrics.com/A
 
 Currently, there is no Qualtrics data source available in PowerBI or Power Automate. In the meantime, we can use Power Automate and Excel (or SharePoint Lists) to get our Qualtrics survey data.
 
-## Qualtrics workflow
+Steps:
+
+* [Create a Qualtrics workflow](#create-a-qualtrics-workflow)
+* [Create a table to hold the responses](#create-a-table-to-hold-the-responses)
+* [Create a Power Automate flow](#create-a-power-automate-flow)
+* [Finish the Qualtrics workflow](#finish-the-qualtrics-workflow)
+* [Connect the Power Automate flow to data storage](#connect-the-power-automate-flow-to-data-storage)
+* [Test the flow](#test-the-flow)
+
+## Create a Qualtrics workflow
 
 * Navigate to the survey we want to export responses from. For example, [Test Weekly Check-in](https://uthtmc.az1.qualtrics.com/survey-builder/SV_0TVWcRTrN3EmOlE/edit)
 
@@ -130,7 +139,7 @@ Currently, there is no Qualtrics data source available in PowerBI or Power Autom
 
 * Add a column to contain each survey question-response. Note that some questions -- for example, form questions -- can produce more than one response. 
 
-## Create a new flow
+## Create a Power Automate flow
 
 * Start the flow with a `When an HTTP request is received` step.
 
@@ -163,7 +172,7 @@ For our test data:
 
 * Click `Save`.
 
-## Connect the flow to data storage
+## Connect the Power Automate flow to data storage
 
 For this test, we are adding our responses to and Excel table (created above) _and_ and SharePoint List (created above). We need to add a step to our Power Automate flow that will pass the survey values to each of our data repositories.
 
