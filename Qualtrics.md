@@ -1,10 +1,3 @@
-Why would I want to use Qualtrics when we already have forms? Because Qualtrics has so many more capabilites than Forms. If I can use the API to interact with Qualtrics from Power Automate just as easily as I can interact with Forms, then it seems like the best option.
-
-One potential downside to using Qualtrics is the difficulty around getting the user information (e.g., name, email) into my SharePoint list. 
-
-* If I use a Qualtrics survey link, it's anonymous. 
-* If I use email addresses, then I have to send the emails directly from Qualtrics, which I don't think I want to do. 
-
 # TOC
 
 * [Useful Links](#useful-links)
@@ -230,4 +223,9 @@ Link to `Test Weekly Check-in` for API:
 
 # Send a survey from Power Automate
 
-Send a Qualtics survey from Power Automate. Working on this next.
+Why would we want to use Qualtrics when we already have Microsoft Forms? Because Qualtrics has so many more capabilities than Forms. If we can use the API to interact with Qualtrics from Power Automate just as easily as we can interact with Forms, then it seems like the best option.
+
+One potential downside to using Qualtrics is the difficulty in getting survey respondent metadata (e.g., name, email) that we can save alongside the survey responses. If we use a Qualtrics survey link inside of an email sent from Power Automate, the response is anonymous.
+
+Here, we explore having Power Automate send Qualtrics an email address and tell it to send a given survey out using an API call. 
+
