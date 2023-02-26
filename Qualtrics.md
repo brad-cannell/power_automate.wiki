@@ -283,6 +283,8 @@ Remember, if keep calling the create contact API, it will keep adding identical 
 
 ### Create links
 
+Use this API: https://api.qualtrics.com/573e3f0a94888-create-distribution
+
 * Add `HTTP` step
   * Method = POST
   * URI = `https://uthtmc.az1.qualtrics.com/API/v3/distributions`
@@ -304,6 +306,127 @@ Remember, if keep calling the create contact API, it will keep adding identical 
 
 ### Retrieve links
 
+Use this API: https://api.qualtrics.com/573e3f0a94888-create-distribution
+
+* Add `Parse JSON` step
+ * Use this schema:
+
 ```
-curl -XGET -H "X-API-TOKEN: <API Key>" https://co1.qualtrics.com/API/v3/distributions/EMD_HqyMlaZufKzJvMc/links?surveyId=SV_6hsqQZccKfnIKGN
+{
+    "type": "object",
+    "properties": {
+        "result": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                }
+            }
+        },
+        "meta": {
+            "type": "object",
+            "properties": {
+                "httpStatus": {
+                    "type": "string"
+                },
+                "requestId": {
+                    "type": "string"
+                },
+                "notice": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
 ```
+
+* Add `HTTP` step
+  * Method = GET
+  * URI = `https://uthtmc.az1.qualtrics.com/API/v3/distributions/<EMD from previous step>/links?surveyId=<Survey ID>`
+  * Headers
+    * X-API-TOKEN = <get from Qualtrics>
+
+In testing, the URI was `https://uthtmc.az1.qualtrics.com/API/v3/distributions/@{body('Parse_JSON')?['result']?['id']}/links?surveyId=SV_0TVWcRTrN3EmOlE`
+
+* * Add `Parse JSON` step
+ * Use this schema:
+
+```
+{
+    "type": "object",
+    "properties": {
+        "result": {
+            "type": "object",
+            "properties": {
+                "elements": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "contactId": {
+                                "type": "string"
+                            },
+                            "transactionId": {},
+                            "link": {
+                                "type": "string"
+                            },
+                            "exceededContactFrequency": {
+                                "type": "boolean"
+                            },
+                            "linkExpiration": {
+                                "type": "string"
+                            },
+                            "status": {
+                                "type": "string"
+                            },
+                            "lastName": {
+                                "type": "string"
+                            },
+                            "firstName": {
+                                "type": "string"
+                            },
+                            "externalDataReference": {
+                                "type": "string"
+                            },
+                            "email": {
+                                "type": "string"
+                            },
+                            "unsubscribed": {
+                                "type": "boolean"
+                            }
+                        },
+                        "required": [
+                            "contactId",
+                            "transactionId",
+                            "link",
+                            "exceededContactFrequency",
+                            "linkExpiration",
+                            "status",
+                            "lastName",
+                            "firstName",
+                            "externalDataReference",
+                            "email",
+                            "unsubscribed"
+                        ]
+                    }
+                },
+                "nextPage": {}
+            }
+        },
+        "meta": {
+            "type": "object",
+            "properties": {
+                "httpStatus": {
+                    "type": "string"
+                },
+                "requestId": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}
+```
+
+Finally, email out the link.
