@@ -227,11 +227,83 @@ Why would we want to use Qualtrics when we already have Microsoft Forms? Because
 
 One potential downside to using Qualtrics is the difficulty in getting survey respondent metadata (e.g., name, email) that we can save alongside the survey responses. If we use a Qualtrics survey link inside of an email sent from Power Automate, the response is anonymous.
 
-Here, we explore having Power Automate send Qualtrics an email address and tell it to send a given survey out using an API call. 
+Here, we explore having Power Automate tell Qualtrics to send a survey out using an API call. 
 
-[Generating your own individual links](https://www.qualtrics.com/support/integrations/api-integration/common-api-use-cases/?parent=p00952) looks promising.
+Steps: 
 
 * Create a survey in Qualtrics.
-* Use API to generate custom links.
+* [Create a Qualtrics contact list](#create-a-qualtrics-contact-list).
+* Use API to generate custom links. https://www.qualtrics.com/support/integrations/api-integration/common-api-use-cases/
 * Add custom link to email in Power Automate
 * Use a separate flow to add Qualtrics responses to an Excel sheet and an email. 
+
+### Create a Qualtrics contact list
+
+We have to do this step in order to generate custom survey links that we will email out to survey respondents later. We need custom survey links to know who the respondent is. If we don't care to know who the respondent is, then we can just embed an anonymous link in an email and save a lot of hassle. 
+
+#### Create the initial contact list
+
+The first step is to manually create a contact list in Qualtrics. To do so
+
+* Navigate to the [Lists](https://uthtmc.az1.qualtrics.com/iq-directory/#/POOL_4GzzubfTPaRp6g1/groups/lists) portion of the Qualtrics Directories page.
+
+* Click `Create a list`, give the list a name, and click `Confirm`. Here, we are naming our list ``.
+
+We can, of course, add contacts to our list manually, but we don't want to do that. That would mean manually maintaining our [SharePoint List](https://uthtmc-my.sharepoint.com/personal/michael_b_cannell_uth_tmc_edu/Lists/Test%20Team%20Directory/AllItems.aspx?env=WebViewList&origin=createList&viewid=fa96caf5%2D7ae5%2D4c05%2Db4f9%2Dba3f50194073) _and_ the Qualtrics contact list.
+
+Instead, we want to update the Qualtrics list based on the value of the `Check-in` column in our [SharePoint list](https://uthtmc-my.sharepoint.com/personal/michael_b_cannell_uth_tmc_edu/Lists/Test%20Team%20Directory/AllItems.aspx?env=WebViewList&origin=createList&viewid=fa96caf5%2D7ae5%2D4c05%2Db4f9%2Dba3f50194073).
+
+#### Add people to our Qualtrics contact list
+
+We can use the [Create Contact API](https://api.qualtrics.com/f13aeb845e7a0-create-contact) to add new people to our contact list. For example, to add Brad to the contact list, we can use the following API call:
+
+```
+{
+  "firstName": "Brad",
+  "lastName": "Cannell",
+  "email": "Michael.B.Cannell@uth.tmc.edu",
+  "externalDataRef": "3",
+  "unsubscribed": false
+}
+```
+
+A couple of notes:
+
+* Initially, the "externalDataRef" property is called "externalDataReference". For some, reason, "externalDataReference" doesn't work though. We had to figure this out on [Stack Overflow](https://stackoverflow.com/questions/63637415/qualtrics-contacts-api-extref). 
+
+* If we keep calling this API, it will keep adding identical rows to the contact list. 
+
+* We will learn how to call this API in a Power Automate `HTTP` step later.
+
+#### Update our Qualtrics contact list
+
+Remember, if keep calling the create contact API, it will keep adding identical rows to the contact list, and that isn't what we want. We will use the [List Directories API](https://api.qualtrics.com/d326cdc7e69ae-list-directory-contacts) to see who is already in our contact list. Then, we can add or update it as necessary. 
+
+🔴 I wasn't able to get this to work right off the bat. To move things along, I'm going to manage the Qualtrics contact list manually. I'll try to figure out how to automate this later. The external reference ID in Qualtrics matches the ID in my [SharePoint List](https://uthtmc-my.sharepoint.com/personal/michael_b_cannell_uth_tmc_edu/Lists/Test%20Team%20Directory/AllItems.aspx?env=WebViewList)
+
+### Create links
+
+* Add `HTTP` step
+  * Method = POST
+  * URI = `https://uthtmc.az1.qualtrics.com/API/v3/distributions`
+  * Headers
+    * Content-Type = application/json
+    * X-API-TOKEN = <get from Qualtrics>
+  * Body = 
+
+```
+{
+  "surveyId": "SV_0TVWcRTrN3EmOlE",
+  "linkType": "Multiple",
+  "description": "distribution 2023-02-25 00:00:00",
+  "action": "CreateDistribution",
+  "expirationDate": "2023-02-28 00:00:00",
+  "mailingListId": "CG_1oA3s2iYEqSKQRD"
+}
+```
+
+### Retrieve links
+
+```
+curl -XGET -H "X-API-TOKEN: <API Key>" https://co1.qualtrics.com/API/v3/distributions/EMD_HqyMlaZufKzJvMc/links?surveyId=SV_6hsqQZccKfnIKGN
+```
