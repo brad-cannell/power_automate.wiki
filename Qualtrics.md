@@ -297,7 +297,7 @@ Remember, if keep calling the create contact API, it will keep adding identical 
   "linkType": "Multiple",
   "description": "distribution 2023-02-25 00:00:00",
   "action": "CreateDistribution",
-  "expirationDate": "2023-02-28 00:00:00",
+  "expirationDate": "2023-02-28 00:00:00", # Must be in this format 'yyyy-MM-dd HH:mm:ss'
   "mailingListId": "CG_1oA3s2iYEqSKQRD"
 }
 ```
