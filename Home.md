@@ -6,7 +6,7 @@ This wiki is where we will track notes about power automate flows. Not so much _
 
 * The [Development Projects project board](https://github.com/orgs/brad-cannell/projects/25/views/1). All of the production flows will be listed on this board. The cards with the flow names on them will show us how the flows fit into the larger landscape of all development projects. Additionally, they will be categorized by working status. 
 
-  * The cards (issues) on this board is where we should make notes about the flows purpose (i.e., the description on the Power Automate page for that flow), development notes, and relationships to other flows. 
+  * The cards (issues) on this board are where we should make notes about the flow's purpose (i.e., the description on the Power Automate page for that flow), development notes, and relationships to other flows. 
   
     * Development notes are not _tasks_. They are the _why_, not the _what_.
     
